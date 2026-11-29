@@ -1,0 +1,59 @@
+import streamlit as st
+from PIL import Image
+from model import load_model, predict
+
+st.set_page_config(page_title="YOLO Детектор об'єктів", page_icon="🎯")
+
+@st.cache_resource
+def get_model():
+    return load_model()
+
+st.title("🎯 YOLOv8 — Детекція об'єктів")
+st.write("Завантажте зображення і модель знайде всі об'єкти на ньому")
+
+with st.spinner("Завантаження моделі..."):
+    model = get_model()
+st.success("Модель YOLOv8n готова!")
+
+# Налаштування
+confidence = st.slider(
+    "Поріг впевненості",
+    min_value=0.1,
+    max_value=0.9,
+    value=0.25,
+    step=0.05,
+    help="Мінімальна впевненість для відображення об'єкта"
+)
+
+top_k = st.slider(
+    "Показати топ-N об'єктів",
+    min_value=1,
+    max_value=20,
+    value=10
+)
+
+uploaded_file = st.file_uploader(
+    "Завантажте JPG/PNG",
+    type=["jpg", "jpeg", "png"]
+)
+
+if uploaded_file is not None:
+    image = Image.open(uploaded_file).convert("RGB")
+    st.image(image, caption="Оригінал", use_container_width=True)
+
+    if st.button("Розпізнати", type="primary"):
+        with st.spinner("Виконується детекція..."):
+            annotated, detections = predict(model, image, confidence)
+
+        st.image(annotated, caption="Результат детекції", use_container_width=True)
+
+        st.subheader(f"Знайдено об'єктів: {len(detections)}")
+
+        # Топ-K найвпевненіших
+        detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
+        for cls_name, conf in detections_sorted[:top_k]:
+            col1, col2 = st.columns([3, 1])
+            with col1:
+                st.progress(conf, text=f"**{cls_name}**")
+            with col2:
+                st.write(f"{conf*100:.1f}%")
