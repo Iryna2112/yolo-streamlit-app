@@ -49,9 +49,12 @@ if uploaded_file is not None:
 
         st.subheader(f"Знайдено об'єктів: {len(detections)}")
 
-        # Топ-K найвпевненіших
         detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
-        for cls_name, conf in detections_sorted[:top_k]:
+        
+        show_all = st.toggle("Показати всі об'єкти", value=False)
+        items = detections_sorted if show_all else detections_sorted[:top_k]
+        
+        for cls_name, conf in items:
             col1, col2 = st.columns([3, 1])
             with col1:
                 st.progress(conf, text=f"**{cls_name}**")
