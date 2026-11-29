@@ -56,6 +56,9 @@ if uploaded_file is not None:
         
         if "show_all" not in st.session_state:
             st.session_state["show_all"] = False
+
+        label = "Всі об'єкти:" if st.session_state["show_all"] else f"Топ-{top_k} об'єктів:"
+        st.markdown(f"**{label}**")
         
         items = detections_sorted if st.session_state["show_all"] else detections_sorted[:top_k]
         
