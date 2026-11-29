@@ -2,7 +2,7 @@ import streamlit as st
 from PIL import Image
 from model import load_model, predict
 
-st.set_page_config(page_title="YOLO Детектор об'єктів", page_icon="🎯")
+st.set_page_config(page_title="YOLO Детектор об'єктів", page_icon="👁️")
 
 @st.cache_resource
 def get_model():
