@@ -44,12 +44,16 @@ if uploaded_file is not None:
     if st.button("Розпізнати", type="primary"):
         with st.spinner("Виконується детекція..."):
             annotated, detections = predict(model, image, confidence)
+        st.session_state["annotated"] = annotated
+        st.session_state["detections"] = detections
 
-        st.image(annotated, caption="Результат детекції", use_container_width=True)
-
-        st.subheader(f"Знайдено об'єктів: {len(detections)}")
-
+    if "annotated" in st.session_state:
+        st.image(st.session_state["annotated"], caption="Результат детекції", use_container_width=True)
+        
+        detections = st.session_state["detections"]
         detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
+        
+        st.subheader(f"Знайдено об'єктів: {len(detections_sorted)}")
         
         show_all = st.toggle("Показати всі об'єкти", value=False)
         items = detections_sorted if show_all else detections_sorted[:top_k]
