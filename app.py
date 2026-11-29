@@ -53,7 +53,7 @@ if uploaded_file is not None:
         detections = st.session_state["detections"]
         detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
         
-                st.subheader(f"Знайдено об'єктів: {len(detections_sorted)}")
+        st.subheader(f"Знайдено об'єктів: {len(detections_sorted)}")
         
         if "show_all" not in st.session_state:
             st.session_state["show_all"] = False
