@@ -53,10 +53,12 @@ if uploaded_file is not None:
         detections = st.session_state["detections"]
         detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
         
-        st.subheader(f"Знайдено об'єктів: {len(detections_sorted)}")
+                st.subheader(f"Знайдено об'єктів: {len(detections_sorted)}")
         
-        show_all = st.toggle("Показати всі об'єкти", value=False)
-        items = detections_sorted if show_all else detections_sorted[:top_k]
+        if "show_all" not in st.session_state:
+            st.session_state["show_all"] = False
+        
+        items = detections_sorted if st.session_state["show_all"] else detections_sorted[:top_k]
         
         for cls_name, conf in items:
             col1, col2 = st.columns([3, 1])
@@ -64,3 +66,12 @@ if uploaded_file is not None:
                 st.progress(conf, text=f"**{cls_name}**")
             with col2:
                 st.write(f"{conf*100:.1f}%")
+        
+        if not st.session_state["show_all"] and len(detections_sorted) > top_k:
+            if st.button(f"↓ Показати всі ({len(detections_sorted)})"):
+                st.session_state["show_all"] = True
+                st.rerun()
+        elif st.session_state["show_all"]:
+            if st.button("↑ Показати менше"):
+                st.session_state["show_all"] = False
+                st.rerun()
