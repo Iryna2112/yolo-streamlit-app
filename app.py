@@ -13,7 +13,6 @@ st.write("Завантажте зображення і модель знайде
 
 with st.spinner("Завантаження моделі..."):
     model = get_model()
-st.success("Модель YOLOv8n готова!")
 
 # Налаштування
 confidence = st.slider(
