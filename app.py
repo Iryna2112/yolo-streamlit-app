@@ -10,122 +10,75 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* Градієнтний заголовок */
-    .hero {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2.5rem 2rem;
-        border-radius: 16px;
-        margin-bottom: 2rem;
-        color: white;
-    }
-    .hero h1 {
-        font-size: 2.5rem;
+    .block-container { padding-top: 2rem !important; max-width: 1100px; }
+    div[data-testid="stImage"] img { border-radius: 10px; }
+
+    .hero-title {
+        font-size: 2rem;
         font-weight: 800;
-        margin: 0 0 0.5rem 0;
-        color: white !important;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.25rem;
     }
-    .hero p {
-        font-size: 1.1rem;
-        opacity: 0.9;
-        margin: 0;
-        color: white !important;
-    }
-
-    /* Картки */
-    .card {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 12px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        backdrop-filter: blur(10px);
-    }
-
-    /* Статистика */
-    .stat-box {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 12px;
-        padding: 1rem 1.5rem;
-        margin-bottom: 1.5rem;
-        color: white;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-    }
-    .stat-number {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1;
-        color: white;
-    }
-    .stat-label {
-        font-size: 1rem;
-        opacity: 0.85;
-        color: white;
-    }
-
-    /* Елемент детекції */
-    .detection-item {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.6rem 0;
-        border-bottom: 1px solid rgba(128,128,128,0.15);
-    }
-    .detection-name {
-        min-width: 100px;
-        font-weight: 600;
+    .hero-sub {
         font-size: 0.95rem;
+        opacity: 0.5;
+        margin-bottom: 1.5rem;
     }
-    .detection-bar-bg {
+    .divider {
+        height: 1px;
+        background: rgba(128,128,128,0.15);
+        margin: 1.5rem 0;
+    }
+    .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 99px;
+        padding: 0.4rem 1rem;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    .det-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.45rem 0;
+        border-bottom: 1px solid rgba(128,128,128,0.1);
+    }
+    .det-name {
+        min-width: 90px;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .det-track {
         flex: 1;
-        height: 8px;
-        background: rgba(128,128,128,0.2);
+        height: 6px;
+        background: rgba(128,128,128,0.15);
         border-radius: 99px;
         overflow: hidden;
     }
-    .detection-bar {
+    .det-fill {
         height: 100%;
         background: linear-gradient(90deg, #667eea, #764ba2);
         border-radius: 99px;
     }
-    .detection-pct {
-        min-width: 48px;
+    .det-pct {
+        min-width: 42px;
         text-align: right;
-        font-size: 0.9rem;
-        font-weight: 600;
-        opacity: 0.8;
+        font-size: 0.85rem;
+        opacity: 0.6;
     }
-
-    /* Кнопка показати більше */
-    .show-more {
-        color: #667eea;
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        margin-top: 0.75rem;
-        background: none;
-        border: none;
-        padding: 0;
+    .settings-row {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+        margin-bottom: 1rem;
     }
-
-    /* Секція налаштувань */
-    .section-label {
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        opacity: 0.5;
-        margin-bottom: 0.5rem;
-    }
-
-    /* Прибираємо зайві відступи */
-    .block-container { padding-top: 1.5rem !important; }
-    div[data-testid="stImage"] img { border-radius: 12px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -135,87 +88,73 @@ def get_model():
 
 model = get_model()
 
-# Hero секція
-st.markdown("""
-<div class="hero">
-    <h1>👁️ YOLO Детектор об'єктів</h1>
-    <p>Завантажте зображення — YOLOv8 миттєво знайде всі об'єкти на ньому</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown('<div class="hero-title">👁️ YOLO Детектор об\'єктів</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-sub">Завантажте зображення — YOLOv8 миттєво знайде всі об\'єкти</div>', unsafe_allow_html=True)
 
-col_left, col_right = st.columns([1, 1], gap="large")
-
-with col_left:
-    st.markdown('<div class="section-label">Налаштування</div>', unsafe_allow_html=True)
-
-    confidence = st.slider(
-        "Поріг впевненості",
-        min_value=0.1, max_value=0.9,
-        value=0.25, step=0.05,
-        help="Мінімальна впевненість для відображення об'єкта"
-    )
-    top_k = st.slider(
-        "Топ-N об'єктів у списку",
-        min_value=1, max_value=20, value=10
-    )
-
-    st.markdown('<div class="section-label" style="margin-top:1rem">Зображення</div>', unsafe_allow_html=True)
+# Налаштування в один рядок
+c1, c2, c3 = st.columns([1, 1, 2])
+with c1:
+    confidence = st.slider("Поріг впевненості", 0.1, 0.9, 0.25, 0.05)
+with c2:
+    top_k = st.slider("Топ-N об'єктів", 1, 20, 10)
+with c3:
     uploaded_file = st.file_uploader(
         "Завантажте JPG/PNG",
         type=["jpg", "jpeg", "png"],
         label_visibility="collapsed"
     )
 
-    if uploaded_file is not None:
-        image = Image.open(uploaded_file).convert("RGB")
-        st.image(image, caption="Оригінал", use_container_width=True)
+if uploaded_file:
+    image = Image.open(uploaded_file).convert("RGB")
 
-        if st.button("🔍 Розпізнати", type="primary", use_container_width=True):
-            with st.spinner("Виконується детекція..."):
-                annotated, detections = predict(model, image, confidence)
-            st.session_state["annotated"] = annotated
-            st.session_state["detections"] = detections
-            st.session_state["show_all"] = False
+    if st.button("🔍  Розпізнати", type="primary"):
+        with st.spinner("Детекція..."):
+            annotated, detections = predict(model, image, confidence)
+        st.session_state["annotated"] = annotated
+        st.session_state["detections"] = detections
+        st.session_state["show_all"] = False
 
-with col_right:
+    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+
     if "annotated" in st.session_state:
-        st.image(st.session_state["annotated"],
-                 caption="Результат детекції",
-                 use_container_width=True)
+        # Два фото поруч
+        col_orig, col_det = st.columns(2, gap="medium")
+        with col_orig:
+            st.caption("Оригінал")
+            st.image(image, use_container_width=True)
+        with col_det:
+            st.caption("Результат детекції")
+            st.image(st.session_state["annotated"], use_container_width=True)
 
+        st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+
+        # Список детекцій
         detections = st.session_state["detections"]
         detections_sorted = sorted(detections, key=lambda x: x[1], reverse=True)
 
-        # Статистика
-        st.markdown(f"""
-        <div class="stat-box">
-            <div class="stat-number">{len(detections_sorted)}</div>
-            <div class="stat-label">об'єктів знайдено<br>на зображенні</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="stat-pill">🎯 {len(detections_sorted)} об\'єктів знайдено</div>',
+            unsafe_allow_html=True
+        )
 
         if "show_all" not in st.session_state:
             st.session_state["show_all"] = False
 
         items = detections_sorted if st.session_state["show_all"] else detections_sorted[:top_k]
-        label = "Всі об'єкти" if st.session_state["show_all"] else f"Топ-{top_k} об'єктів"
-        st.markdown(f'<div class="section-label">{label}</div>', unsafe_allow_html=True)
+        label = "Всі об'єкти" if st.session_state["show_all"] else f"Топ-{top_k}"
+        st.caption(label)
 
-        # Список детекцій
-        rows_html = ""
-        for cls_name, conf in items:
-            pct = conf * 100
-            rows_html += f"""
-            <div class="detection-item">
-                <div class="detection-name">{cls_name}</div>
-                <div class="detection-bar-bg">
-                    <div class="detection-bar" style="width:{pct}%"></div>
-                </div>
-                <div class="detection-pct">{pct:.1f}%</div>
-            </div>
-            """
-        st.markdown(f'<div class="card">{rows_html}</div>', unsafe_allow_html=True)
+        rows_html = "".join([
+            f'<div class="det-row">'
+            f'<div class="det-name">{cls}</div>'
+            f'<div class="det-track"><div class="det-fill" style="width:{conf*100:.1f}%"></div></div>'
+            f'<div class="det-pct">{conf*100:.1f}%</div>'
+            f'</div>'
+            for cls, conf in items
+        ])
+        st.markdown(rows_html, unsafe_allow_html=True)
 
+        st.markdown("")
         if not st.session_state["show_all"] and len(detections_sorted) > top_k:
             if st.button(f"↓ Показати всі ({len(detections_sorted)})"):
                 st.session_state["show_all"] = True
@@ -225,11 +164,27 @@ with col_right:
                 st.session_state["show_all"] = False
                 st.rerun()
     else:
-        st.markdown("""
-        <div class="card" style="text-align:center; padding: 4rem 2rem; opacity: 0.5;">
-            <div style="font-size: 3rem">👈</div>
-            <div style="font-size: 1rem; margin-top: 1rem">
-                Завантажте фото і натисніть «Розпізнати»
+        col_orig, col_det = st.columns(2, gap="medium")
+        with col_orig:
+            st.caption("Оригінал")
+            st.image(image, use_container_width=True)
+        with col_det:
+            st.markdown("""
+            <div style="
+                height: 100%;
+                min-height: 200px;
+                border: 2px dashed rgba(128,128,128,0.2);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 0.5rem;
+                opacity: 0.4;
+                padding: 2rem;
+                text-align: center;
+            ">
+                <div style="font-size:2rem">🔍</div>
+                <div>Натисніть «Розпізнати»</div>
             </div>
-        </div>
-        """, unsafe_allow_html=True)
+            """, unsafe_allow_html=True)
