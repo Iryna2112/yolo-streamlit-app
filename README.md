@@ -3,7 +3,7 @@
 Веб-додаток для детекції об'єктів на зображеннях за допомогою YOLOv8.
 
 ## 🔗 Посилання
-[Відкрити додаток](https://your-app-name.streamlit.app) ← замінити після розгортання
+[Відкрити додаток](https://yolo-app-by-iryna-hrytsenko.streamlit.app/)
 
 ## 🤖 Модель
 - **YOLOv8n** (nano) — легка та швидка версія YOLOv8
