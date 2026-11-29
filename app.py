@@ -126,10 +126,19 @@ st.markdown('<div class="div"></div>', unsafe_allow_html=True)
 # Завантаження файлу
 uploaded_file = st.file_uploader(
     "Перетягніть фото або оберіть файл",
-    type=["jpg", "jpeg", "png"]
+    type=["jpg", "jpeg", "png"],
+    label_visibility="visible"
 )
 
 if uploaded_file:
+    file_id = uploaded_file.file_id
+    if st.session_state.get("file_id") != file_id:
+        st.session_state["file_id"] = file_id
+        st.session_state.pop("annotated", None)
+        st.session_state.pop("detections", None)
+        st.session_state["show_all"] = False
+        st.rerun()
+
     image = Image.open(uploaded_file).convert("RGB")
 
     if st.button("Розпізнати →", type="primary"):
