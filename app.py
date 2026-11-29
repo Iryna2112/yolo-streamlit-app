@@ -8,7 +8,7 @@ st.set_page_config(page_title="YOLO Детектор об'єктів", page_icon
 def get_model():
     return load_model()
 
-st.title("🎯 YOLOv8 — Детекція об'єктів")
+st.title("YOLOv8 — Детекція об'єктів")
 st.write("Завантажте зображення і модель знайде всі об'єкти на ньому")
 
 with st.spinner("Завантаження моделі..."):
